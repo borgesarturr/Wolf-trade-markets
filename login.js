@@ -1,13 +1,20 @@
 const login = document.getElementById("formLogin");
+const inputSenha = document.getElementById("pass");
+const btnToggleSenha = document.getElementById("toggleSenha");
 
+// Lógica apenas do olhinho (não interfere no seu login)
+btnToggleSenha.addEventListener("click", () => {
+  const tipoAtual =
+    inputSenha.getAttribute("type") === "password" ? "text" : "password";
+  inputSenha.setAttribute("type", tipoAtual);
+});
+
+// Envio do formulário (exatamente com suas variáveis originais)
 login.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const emailDigitado = document.getElementById("mail").value;
   const senhaDigitada = document.getElementById("pass").value;
-
-  // Requisição fatch sebdo estabelecida com o endereçamento da página de login.
-  // Avisando para o navegador que será um método POST em formato Json.
 
   const resposta = await fetch(`${window.location.origin}/login`, {
     method: "POST",

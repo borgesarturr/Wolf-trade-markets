@@ -240,3 +240,41 @@ a:hover {
   color: #2ecc71; /* Verde neon de alta cotação */
   text-shadow: 0 0 10px rgba(46, 204, 113, 0.2); /* Brilho sutil */
 }
+
+.campo-senha {
+  position: relative;
+  /* Usa a mesma largura do input de e-mail para ficarem idênticos */
+  width: 80%;
+  max-width: 280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.campo-senha input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 35px;
+  margin: 0; /* Remove margens extras para não deslocar o olho */
+}
+
+#toggleSenha {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: auto;
+  margin: 0; /* Impede que herde margin-top dos outros botões */
+  padding: 0;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  line-height: 1;
+  filter: grayscale(100%);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+#toggleSenha:hover {
+  opacity: 1;
+}
