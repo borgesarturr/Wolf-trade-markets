@@ -9,6 +9,7 @@ formulario.addEventListener("submit", async (event) => {
   const emailDigitado = document.getElementById("mail").value;
   const senhaDigitada = document.getElementById("pass").value;
   const nomeDigitado = document.getElementById("nome").value;
+  
 
   // 4. Enviamos os pacotes de dados para o seu servidor Node.js na porta 3000
   const resposta = await fetch(`${window.location.origin}/cadastro`, {
