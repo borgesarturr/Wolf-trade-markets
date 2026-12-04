@@ -50,7 +50,7 @@ app.post("/login", (req, res) => {
   // 2. Verificando se esse usuário já está cadastrado no meu banco de dados.
   const comandoSQL = `SELECT * FROM usuarios WHERE email = ?`;
   // 3.
-  db.get(comandoSQL, [email],  async function (erro, usuario) {
+  db.get(comandoSQL, [email], async function (erro, usuario) {
     if (erro) {
       return res
         .status(500)
@@ -62,11 +62,11 @@ app.post("/login", (req, res) => {
       return res.status(400).json({ erro: "Email ou Senha incorretos!" });
     }
 
-    const senhaValida = await encrypt.compare(senha, usuario.senha) 
-   
-    if(!senhaValida) {
-      return res.status(400).json({erro: "Email ou Snha incorretos!"});
-    };
+    const senhaValida = await encrypt.compare(senha, usuario.senha);
+
+    if (!senhaValida) {
+      return res.status(400).json({ erro: "Email ou Snha incorretos!" });
+    }
 
     // 6. Nessa estapa, estaremos confirmando se as condições usuário e senha foram atendidos então o usuário conseguirá ter feito o login.
     res.send({
@@ -89,6 +89,8 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.listen(3000, () => {
-  console.log("Sucesso, estamos online na porta 3000!");
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+  console.log(`Sucesso, estamos online na porta ${PORT}!`);
 });
